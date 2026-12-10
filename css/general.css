@@ -68,6 +68,18 @@ nav a.activo {
     font-weight: 700;
 }
 
+/* Menu desplegable */
+
+.control-menu {
+    display: none;
+}
+
+.boton-menu {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
 /* Contenido general */
 
 main {
@@ -136,4 +148,57 @@ p {
 
 .contenedor-tarjetas .tarjeta {
     flex: 1 1 250px;
+}
+
+/* Menu para dispositivos moviles */
+
+@media (max-width: 950px) {
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    .marca h1 {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+
+    .control-menu {
+        display: block;
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+    }
+
+    .boton-menu {
+        display: block;
+    }
+
+    .control-menu:focus-visible + .boton-menu {
+        outline: 2px solid white;
+    }
+
+    nav {
+        width: 100%;
+        flex-direction: column;
+        gap: 5px;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+        transition: max-height 0.5s,
+                    opacity 0.5s,
+                    visibility 0.5s;
+    }
+
+    .control-menu:checked ~ nav {
+        max-height: 400px;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    nav a {
+        text-align: center;
+    }
 }
