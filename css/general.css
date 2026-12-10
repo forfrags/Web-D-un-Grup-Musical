@@ -1,43 +1,139 @@
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: white;
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+:root {
+    --azul: #2563EB;
+    --morado: #7C3AED;
+    --blanco: #FFFFFF;
+    --fondo: #F5F5FF;
+    --texto: #333333;
 }
 
-header {
-    background-color: black;
-    color: white;
-    text-align: center;
-    padding: 20px;
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--blanco);
+    color: var(--texto);
 }
+
+/* Cabecera */
+
+header {
+    background: linear-gradient(to right, var(--azul), var(--morado));
+    color: var(--blanco);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.marca img {
+    width: 50px;
+    height: 50px;
+}
+
+.marca h1 {
+    font-size: 24px;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+/* Menu de navegacion */
 
 nav {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
+    gap: 15px;
 }
 
 nav a {
-    color: white;
+    color: var(--blanco);
     text-decoration: none;
+    padding: 10px;
+    border-bottom: 2px solid transparent;
+    transition: background-color 0.3s;
 }
 
 nav a:hover {
-    color: gray;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
 }
 
+nav a.activo {
+    border-bottom: 2px solid var(--blanco);
+    font-weight: 700;
+}
+
+/* Contenido general */
+
 main {
-    padding: 20px;
+    padding: 30px;
 }
 
 section {
     padding: 20px;
 }
 
-footer {
-    background-color: black;
-    color: white;
-    text-align: center;
-    padding: 15px;
+h2 {
+    color: var(--azul);
+}
+
+h3 {
+    color: var(--morado);
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* Botones reutilizables */
+
+.boton {
+    display: inline-block;
+    background-color: var(--morado);
+    color: var(--blanco);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.boton:hover {
+    background-color: var(--azul);
+}
+
+/* Tarjetas reutilizables */
+
+.tarjeta {
+    background-color: var(--fondo);
+    border: 1px solid #DDDEF5;
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+}
+
+.tarjeta img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.contenedor-tarjetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.contenedor-tarjetas .tarjeta {
+    flex: 1 1 250px;
 }
