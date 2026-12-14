@@ -1,3 +1,35 @@
 .historia {
     padding: 20px;
 }
+
+.historia,
+.contenedor-historia,
+.seccion-historia {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.historia > *,
+.contenedor-historia > *,
+.seccion-historia > * {
+    flex: 1 1 300px;
+    min-width: 0;
+}
+
+@media screen and (max-width: 768px) {
+    .historia,
+    .contenedor-historia,
+    .seccion-historia {
+        flex-direction: column;
+    }
+
+    .historia img,
+    .contenedor-historia img,
+    .seccion-historia img {
+        width: 100%;
+        height: auto;
+    }
+}

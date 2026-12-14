@@ -1,13 +1,8 @@
-
-/* ESTIL GENERAL DE CONTACTO */
-
 .pagina-contacto {
     max-width: 1150px;
     margin: auto;
     padding: 50px 25px;
 }
-
-/* TITULO */
 
 .contacto-intro {
     text-align: center;
@@ -22,8 +17,6 @@
 .contacto-intro p {
     color: #666;
 }
-
-/* DATOS DE CONTACTO */
 
 .contacto-datos {
     display: grid;
@@ -53,8 +46,6 @@
     text-decoration: underline;
 }
 
-/* FORMULARIO Y MAPA */
-
 .contacto-contenido {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -74,8 +65,6 @@
     color: #1e1b4b;
     margin-bottom: 20px;
 }
-
-/* CAMPOS DEL FORMULARIO */
 
 .campo {
     display: flex;
@@ -102,15 +91,11 @@
     transition: all 0.3s ease;
 }
 
-/* CAMPOS VALIDOS */
-
 .campo input:valid,
 .campo select:valid,
 .campo textarea:valid {
     border-color: #16a34a;
 }
-
-/* CAMPOS INVALIDOS */
 
 .campo input:invalid,
 .campo select:invalid,
@@ -118,7 +103,6 @@
     border-color: #dc2626;
 }
 
-/* FOCUS Y ANIMACIONES */
 
 .campo input:focus,
 .campo select:focus,
@@ -127,8 +111,6 @@
     box-shadow: 0 0 8px rgba(124, 58, 237, 0.4);
     border-color: #7c3aed;
 }
-
-/* BOTON */
 
 .formulario-panel button {
     width: 100%;
@@ -154,14 +136,11 @@
     margin-top: 12px;
 }
 
-/* MAPA */
 
 .mapa-panel iframe {
     width: 100%;
     border-radius: 10px;
 }
-
-/* RESPONSIVE */
 
 @media (max-width: 800px) {
 
@@ -185,4 +164,55 @@
         font-size: 30px;
     }
 
+}
+
+.contacto-datos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.contacto-datos article {
+    flex: 1 1 250px;
+    min-width: 0;
+}
+
+.contacto-contenido {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+.formulario-panel,
+.mapa-panel {
+    flex: 1 1 350px;
+    min-width: 0;
+}
+
+.formulario-panel input,
+.formulario-panel select,
+.formulario-panel textarea {
+    width: 100%;
+    max-width: 100%;
+}
+
+@media screen and (max-width: 768px) {
+    .contacto-contenido {
+        flex-direction: column;
+    }
+
+    .formulario-panel,
+    .mapa-panel {
+        width: 100%;
+    }
+
+    .contacto-datos {
+        flex-direction: column;
+    }
+
+    .contacto-datos article {
+        width: 100%;
+    }
 }

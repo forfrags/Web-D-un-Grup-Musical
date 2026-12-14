@@ -1,3 +1,35 @@
 .musica {
     padding: 20px;
 }
+
+.albumes,
+.contenedor-albumes,
+.canciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.albumes > *,
+.contenedor-albumes > *,
+.canciones > * {
+    flex: 1 1 250px;
+    min-width: 0;
+}
+
+@media screen and (max-width: 768px) {
+    .albumes,
+    .contenedor-albumes,
+    .canciones {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .albumes > *,
+    .contenedor-albumes > *,
+    .canciones > * {
+        width: 100%;
+        max-width: 450px;
+    }
+}
