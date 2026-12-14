@@ -32,4 +32,235 @@
         width: 100%;
         max-width: 450px;
     }
+
+.musica {
+    padding: 34px 30px 55px;
+}
+
+.musica-intro {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 34px;
+}
+
+.musica-intro .sobrelinea,
+.reproductor .sobrelinea {
+    color: #7c3aed;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.musica-intro h2 {
+    font-size: 45px;
+    margin: 10px 0;
+}
+
+.musica-intro p {
+    color: #62627a;
+}
+
+.discografia {
+    max-width: 1160px;
+    margin: 0 auto;
+}
+
+.discografia input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.pestanyes {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.pestanyes label {
+    cursor: pointer;
+    padding: 12px 28px;
+    border: 1px solid #d8d5ef;
+    border-radius: 30px;
+    color: #4b4770;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+#pestanya-albums:checked ~ .pestanyes label[for="pestanya-albums"],
+#pestanya-senzills:checked ~ .pestanyes label[for="pestanya-senzills"] {
+    color: white;
+    background: linear-gradient(110deg, #2563eb, #7c3aed);
+    border-color: transparent;
+}
+
+.panell {
+    display: none;
+}
+
+#pestanya-albums:checked ~ .panell-albums,
+#pestanya-senzills:checked ~ .panell-senzills {
+    display: block;
+    animation: aparicio 0.45s ease;
+}
+
+.targetes-discografia {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+}
+
+.targeta-disc {
+    flex: 1 1 235px;
+    max-width: 270px;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #e6e4f2;
+    border-radius: 17px;
+    box-shadow: 0 8px 24px #2220440d;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.targeta-disc:hover {
+    transform: translateY(-10px) scale(1.025);
+    box-shadow: 0 18px 34px #30256b25;
+}
+
+.portada {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    color: white;
+    text-align: center;
+}
+
+.portada strong {
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.portada span {
+    font-size: 10px;
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+
+.portada small {
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.portada-parachutes {
+    background: radial-gradient(circle, #d4d7b2, #849d8b, #253b45);
+}
+
+.portada-rush {
+    background: radial-gradient(circle, #d5c9b8, #776b66, #24212a);
+}
+
+.portada-viva {
+    background: linear-gradient(135deg, #a63b32, #e4a06b, #462d36);
+}
+
+.portada-moon {
+    background: radial-gradient(circle, #e5d7ed, #8a9fc4, #29375e);
+}
+
+.portada-yellow {
+    background: radial-gradient(circle, #f8e98b, #d9a83b, #80602b);
+    color: #382b18;
+}
+
+.portada-clocks {
+    background: linear-gradient(135deg, #152b42, #49718a, #b4a58c);
+}
+
+.portada-paradise {
+    background: radial-gradient(circle, #ffce87, #ed7858, #553f71);
+}
+
+.portada-higher {
+    background: linear-gradient(135deg, #f36b9b, #7047b5, #202e68);
+}
+
+.targeta-contingut {
+    padding: 18px 19px 21px;
+}
+
+.targeta-contingut .tipus {
+    color: #7c3aed;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    font-weight: bold;
+}
+
+.targeta-contingut h3 {
+    font-size: 18px;
+    margin: 9px 0 2px;
+    color: #25234a;
+}
+
+.targeta-contingut .any {
+    color: #77738e;
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.targeta-contingut p:last-child {
+    font-size: 13px;
+    color: #5f5d70;
+}
+
+.reproductor {
+    max-width: 900px;
+    margin: 65px auto 0;
+    padding: 30px;
+    background: #f5f5ff;
+    border: 1px solid #e5e2fa;
+    border-radius: 20px;
+}
+
+.reproductor-text {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.reproductor h2 {
+    margin: 8px 0;
+}
+
+@keyframes aparicio {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 700px) {
+    .musica {
+        padding: 25px 16px 40px;
+    }
+
+    .targeta-disc {
+        flex-basis: 100%;
+        max-width: 360px;
+    }
+
+    .reproductor {
+        padding: 20px 14px;
+    }
+}
+
 }

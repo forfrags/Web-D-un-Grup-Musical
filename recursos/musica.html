@@ -27,8 +27,166 @@
         </nav>
     </header>
 
-    <main>
-        <h2>Música</h2>
+
+    <main class="musica">
+        <div class="musica-intro">
+            <p class="sobrelinea">EL UNIVERS SONOR DE COLDPLAY</p>
+            <h2>Discografia</h2>
+            <p>Un recorregut pels àlbums i senzills que han marcat diferents etapes de la banda.</p>
+        </div>
+
+        <div class="discografia">
+
+            <input type="radio" name="discografia" id="pestanya-albums" checked>
+            <input type="radio" name="discografia" id="pestanya-senzills">
+
+            <div class="pestanyes">
+                <label for="pestanya-albums">Àlbums</label>
+                <label for="pestanya-senzills">Senzills</label>
+            </div>
+
+            <div class="panell panell-albums">
+                <div class="targetes-discografia">
+
+                    <article class="targeta-disc">
+                        <div class="portada portada-parachutes">
+                            <span>COLDPLAY</span>
+                            <strong>PARACHUTES</strong>
+                            <small>2000</small>
+                        </div>
+                        <div class="targeta-contingut">
+                            <span class="tipus">ÀLBUM D'ESTUDI</span>
+                            <h3>Parachutes</h3>
+                            <p class="any">2000</p>
+                            <p>El debut de la banda, amb melodies íntimes i cançons emblemàtiques com Yellow.</p>
+                        </div>
+                    </article>
+
+                    <article class="targeta-disc">
+                        <div class="portada portada-rush">
+                            <span>COLDPLAY</span>
+                            <strong>A RUSH OF BLOOD<br>TO THE HEAD</strong>
+                            <small>2002</small>
+                        </div>
+                        <div class="targeta-contingut">
+                            <span class="tipus">ÀLBUM D'ESTUDI</span>
+                            <h3>A Rush of Blood to the Head</h3>
+                            <p class="any">2002</p>
+                            <p>Un so més ampli i intens amb temes com Clocks i The Scientist.</p>
+                        </div>
+                    </article>
+
+                    <article class="targeta-disc">
+                        <div class="portada portada-viva">
+                            <span>COLDPLAY</span>
+                            <strong>VIVA<br>LA VIDA</strong>
+                            <small>2008</small>
+                        </div>
+                        <div class="targeta-contingut">
+                            <span class="tipus">ÀLBUM D'ESTUDI</span>
+                            <h3>Viva la Vida</h3>
+                            <p class="any">2008</p>
+                            <p>Un àlbum de sonoritats orquestrals i èpiques amb Viva la Vida.</p>
+                        </div>
+                    </article>
+
+                    <article class="targeta-disc">
+                        <div class="portada portada-moon">
+                            <span>COLDPLAY</span>
+                            <strong>MOON<br>MUSIC</strong>
+                            <small>2024</small>
+                        </div>
+                        <div class="targeta-contingut">
+                            <span class="tipus">ÀLBUM D'ESTUDI</span>
+                            <h3>Moon Music</h3>
+                            <p class="any">2024</p>
+                            <p>Un viatge musical que combina pop, experimentació i esperança.</p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <div class="panell panell-senzills">
+                <div class="targetes-discografia">
+
+                    <article class="targeta-disc">
+                        <div class="portada portada-yellow">
+                            <span>COLDPLAY</span>
+                            <strong>YELLOW</strong>
+                            <small>2000</small>
+                        </div>
+                        <div class="targeta-contingut">
+                            <span class="tipus">SENZILL</span>
+                            <h3>Yellow</h3>
+                            <p class="any">2000</p>
+                            <p>Una de les cançons més emblemàtiques del grup.</p>
+                        </div>
+                    </article>
+
+                    <article class="targeta-disc">
+                        <div class="portada portada-clocks">
+                            <span>COLDPLAY</span>
+                            <strong>CLOCKS</strong>
+                            <small>2002</small>
+                        </div>
+                        <div class="targeta-contingut">
+                            <span class="tipus">SENZILL</span>
+                            <h3>Clocks</h3>
+                            <p class="any">2002</p>
+                            <p>Una cançó coneguda pel seu piano repetitiu i hipnòtic.</p>
+                        </div>
+                    </article>
+
+                    <article class="targeta-disc">
+                        <div class="portada portada-paradise">
+                            <span>COLDPLAY</span>
+                            <strong>PARADISE</strong>
+                            <small>2011</small>
+                        </div>
+                        <div class="targeta-contingut">
+                            <span class="tipus">SENZILL</span>
+                            <h3>Paradise</h3>
+                            <p class="any">2011</p>
+                            <p>Una peça pop expansiva de ritme marcat.</p>
+                        </div>
+                    </article>
+
+                    <article class="targeta-disc">
+                        <div class="portada portada-higher">
+                            <span>COLDPLAY</span>
+                            <strong>HIGHER POWER</strong>
+                            <small>2021</small>
+                        </div>
+                        <div class="targeta-contingut">
+                            <span class="tipus">SENZILL</span>
+                            <h3>Higher Power</h3>
+                            <p class="any">2021</p>
+                            <p>Un senzill d'energia electrònica i optimista.</p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="reproductor">
+            <div class="reproductor-text">
+                <p class="sobrelinea">ESCOLTA COLDPLAY</p>
+                <h2>Entra al seu univers musical</h2>
+                <p>Escolta la música de Coldplay amb Spotify.</p>
+            </div>
+
+            <iframe
+                title="Reproductor Spotify Coldplay"
+                src="https://open.spotify.com/embed/artist/4gzpq5DPGxSnKTe4SA8HAU"
+                width="100%"
+                height="352"
+                frameborder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy">
+            </iframe>
+        </div>
     </main>
     <footer class="footer">
         <div class="footer-contenido">
