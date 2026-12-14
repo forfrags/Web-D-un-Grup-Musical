@@ -1,11 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
 
 :root {
-    --azul: #2563EB;
-    --morado: #7C3AED;
-    --blanco: #FFFFFF;
-    --fondo: #F5F5FF;
+    --azul: #2563eb;
+    --morado: #7c3aed;
+    --blanco: #ffffff;
+    --fondo: #f5f5ff;
     --texto: #333333;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -18,8 +26,8 @@ body {
 /* Cabecera */
 
 header {
-    background: linear-gradient(to right, var(--azul), var(--morado));
-    color: var(--blanco);
+    background: linear-gradient(to right, #2563eb, #7c3aed);
+    color: white;
     padding: 20px;
     display: flex;
     align-items: center;
@@ -43,7 +51,7 @@ header {
     margin: 0;
 }
 
-/* Menu de navegacion */
+/* Navegacion */
 
 nav {
     display: flex;
@@ -51,7 +59,7 @@ nav {
 }
 
 nav a {
-    color: var(--blanco);
+    color: white;
     text-decoration: none;
     padding: 10px;
     border-bottom: 2px solid transparent;
@@ -64,11 +72,9 @@ nav a:hover {
 }
 
 nav a.activo {
-    border-bottom: 2px solid var(--blanco);
+    border-bottom: 2px solid white;
     font-weight: 700;
 }
-
-/* Menu desplegable */
 
 .control-menu {
     display: none;
@@ -102,43 +108,41 @@ p {
     line-height: 1.6;
 }
 
-/* Botones reutilizables */
+.bienvenida {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.bienvenida h2 {
+    font-size: 32px;
+}
+
+/* Botones */
 
 .boton {
     display: inline-block;
     background-color: var(--morado);
-    color: var(--blanco);
+    color: white;
     padding: 12px 25px;
     border: none;
     border-radius: 8px;
     text-decoration: none;
     font-family: inherit;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: background-color 0.3s, transform 0.3s;
 }
 
 .boton:hover {
     background-color: var(--azul);
+    transform: scale(1.05);
 }
 
-/* Tarjetas reutilizables */
-
-.tarjeta {
-    background-color: var(--fondo);
-    border: 1px solid #DDDEF5;
-    border-radius: 12px;
-    padding: 20px;
-    transition: transform 0.3s;
+.boton:focus {
+    outline: 3px solid #a78bfa;
+    outline-offset: 4px;
 }
 
-.tarjeta:hover {
-    transform: translateY(-5px);
-}
-
-.tarjeta img {
-    width: 100%;
-    border-radius: 8px;
-}
+/* Tarjetas */
 
 .contenedor-tarjetas {
     display: flex;
@@ -146,11 +150,249 @@ p {
     gap: 20px;
 }
 
+.tarjeta {
+    background-color: var(--fondo);
+    border: 1px solid #dddef5;
+    border-radius: 12px;
+    padding: 25px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.tarjeta img {
+    width: 100%;
+    border-radius: 8px;
+}
+
 .contenedor-tarjetas .tarjeta {
     flex: 1 1 250px;
 }
 
-/* Menu para dispositivos moviles */
+/* Interactividad y animaciones */
+
+.zona-animaciones {
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 20px;
+}
+
+.zona-animaciones input {
+    margin: 15px 5px;
+    accent-color: #7c3aed;
+    cursor: pointer;
+}
+
+.zona-animaciones label {
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+.experiencia {
+    background: linear-gradient(135deg, #1e1b4b, #5b21b6);
+    border-radius: 15px;
+    padding: 40px 20px;
+    margin-top: 20px;
+    transition: box-shadow 0.5s, background-color 0.5s;
+}
+
+/* Animacion 1: logo giratorio */
+
+.logo-animado {
+    width: 100px;
+    height: 100px;
+    animation: girar-logo 8s linear infinite;
+}
+
+@keyframes girar-logo {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Animacion 2: titulo flotante */
+
+.titulo-animado {
+    color: white;
+    font-size: 32px;
+    letter-spacing: 8px;
+    animation: flotar-titulo 3s ease-in-out infinite;
+}
+
+@keyframes flotar-titulo {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Animacion 3: luces */
+
+.luces {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.luces span {
+    display: block;
+    width: 20px;
+    height: 20px;
+    background-color: #a78bfa;
+    border-radius: 50%;
+    animation: pulso-luces 2s infinite;
+}
+
+.luces span:nth-child(2) {
+    background-color: #60a5fa;
+    animation-delay: 0.4s;
+}
+
+.luces span:nth-child(3) {
+    background-color: #f472b6;
+    animation-delay: 0.8s;
+}
+
+@keyframes pulso-luces {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(1.5);
+        opacity: 1;
+    }
+}
+
+/* Boton animado */
+
+.boton-animado {
+    display: inline-block;
+    background-color: #7c3aed;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.boton-animado:hover {
+    transform: scale(1.1);
+    background-color: #2563eb;
+}
+
+.boton-animado:focus {
+    outline: 3px solid #f472b6;
+    outline-offset: 5px;
+}
+
+.zona-animaciones input:focus + label {
+    outline: 2px solid #7c3aed;
+    outline-offset: 4px;
+}
+
+/* Pausar y reanudar animaciones */
+
+#pausar:checked ~ .experiencia .logo-animado,
+#pausar:checked ~ .experiencia .titulo-animado,
+#pausar:checked ~ .experiencia .luces span {
+    animation-play-state: paused;
+}
+
+/* Activar y desactivar efectos */
+
+#efectos:checked ~ .experiencia {
+    background: linear-gradient(135deg, #2563eb, #9333ea);
+    box-shadow: 0 0 25px #a78bfa;
+}
+
+#efectos:checked ~ .experiencia .luces span {
+    box-shadow: 0 0 20px currentColor;
+}
+
+/* Footer */
+
+.footer {
+    background-color: #1e1b4b;
+    color: white;
+    padding: 40px 30px 20px;
+}
+
+.footer-contenido {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-marca,
+.footer-enlaces,
+.footer-redes {
+    flex: 1 1 200px;
+}
+
+.footer-logo {
+    width: 60px;
+    height: 60px;
+}
+
+.footer h3 {
+    color: white;
+}
+
+.footer a {
+    display: block;
+    color: #ddd6fe;
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.3s;
+}
+
+.footer a:hover {
+    color: white;
+}
+
+.footer-iconos {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-iconos svg {
+    width: 25px;
+    height: 25px;
+}
+
+.footer-final {
+    border-top: 1px solid #5b21b6;
+    margin-top: 30px;
+    padding-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.volver-arriba {
+    background-color: #7c3aed;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+/* Diseño responsive */
 
 @media (max-width: 950px) {
 
@@ -175,7 +417,7 @@ p {
         display: block;
     }
 
-    .control-menu:focus-visible + .boton-menu {
+    .control-menu:focus + .boton-menu {
         outline: 2px solid white;
     }
 
@@ -200,5 +442,47 @@ p {
 
     nav a {
         text-align: center;
+    }
+}
+
+@media (max-width: 500px) {
+
+    main {
+        padding: 10px;
+    }
+
+    .bienvenida h2 {
+        font-size: 25px;
+    }
+
+    .titulo-animado {
+        font-size: 24px;
+        letter-spacing: 4px;
+    }
+
+    .zona-animaciones {
+        padding: 20px 10px;
+    }
+
+    .footer-contenido {
+        flex-direction: column;
+    }
+
+    .footer-final {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* Accesibilidad: reducir animaciones */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
     }
 }

@@ -1,35 +1,156 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coldplay - Conciertos</title>
+    <title>Concerts - Coldplay</title>
     <link rel="stylesheet" href="../css/general.css">
     <link rel="stylesheet" href="../css/conciertos.css">
 </head>
-<body>
+
+<body id="top">
 
     <header>
         <div class="marca">
-            <img src="../imagenes/logo.svg" alt="Logo">
-            <h1>COLDPLAY</h1>
+            <img src="../imagenes/logo.svg" alt="Logo Coldplay">
+            <h1>Coldplay</h1>
         </div>
 
         <input type="checkbox" id="menu" class="control-menu">
-        <label for="menu" class="boton-menu" aria-label="Mostrar u ocultar menú">☰</label>
+        <label for="menu" class="boton-menu">☰</label>
 
         <nav>
-            <a href="index.html">Inicio</a>
+            <a href="index.html">Inici</a>
             <a href="musica.html">Música</a>
-            <a href="historia.html">Historia</a>
-            <a href="conciertos.html" class="activo">Conciertos</a>
-            <a href="contacto.html">Contacto</a>
+            <a href="historia.html">Història</a>
+            <a href="conciertos.html" class="activo">Concerts</a>
+            <a href="contacto.html">Contacte</a>
         </nav>
     </header>
 
-    <main>
-        <h2>Conciertos</h2>
+    <main class="pagina-conciertos">
+
+        <section class="intro-conciertos">
+            <h2>Concerts de Coldplay</h2>
+            <p>Descobreix els pròxims concerts i viu una experiència inoblidable.</p>
+            <p class="avis">Dates fictícies amb finalitats educatives.</p>
+        </section>
+
+        <section class="conciertos">
+
+            <input type="radio" name="filtre" id="tots" checked>
+            <input type="radio" name="filtre" id="proxims">
+            <input type="radio" name="filtre" id="esgotats">
+
+            <div class="filtres">
+                <label for="tots">Tots</label>
+                <label for="proxims">Pròxims</label>
+                <label for="esgotats">Esgotats</label>
+            </div>
+
+            <div class="llista-conciertos">
+
+                <article class="concert disponible">
+                    <img src="../imagenes/barcelona.jpg" alt="Barcelona">
+
+                    <div class="informacio">
+                        <span class="estat">Disponible</span>
+                        <h3>Barcelona</h3>
+                        <p>15 de juny de 2027</p>
+                        <p>Estadi Olímpic</p>
+
+                        <a href="https://www.coldplay.com/tour/" class="entrades">
+                            Consultar entrades
+                        </a>
+                    </div>
+                </article>
+
+                <article class="concert esgotat">
+                    <img src="../imagenes/madrid.jpg" alt="Madrid">
+
+                    <div class="informacio">
+                        <span class="estat">Esgotat</span>
+                        <h3>Madrid</h3>
+                        <p>20 de juny de 2027</p>
+                        <p>Estadi Metropolitano</p>
+
+                        <span class="sense-entrades">
+                            Entrades esgotades
+                        </span>
+                    </div>
+                </article>
+
+                <article class="concert disponible">
+                    <img src="../imagenes/londres.jpg" alt="Londres">
+
+                    <div class="informacio">
+                        <span class="estat">Disponible</span>
+                        <h3>Londres</h3>
+                        <p>5 de juliol de 2027</p>
+                        <p>Wembley Stadium</p>
+
+                        <a href="https://www.coldplay.com/tour/" class="entrades">
+                            Consultar entrades
+                        </a>
+                    </div>
+                </article>
+
+                <article class="concert esgotat">
+                    <img src="../imagenes/paris.jpg" alt="París">
+
+                    <div class="informacio">
+                        <span class="estat">Esgotat</span>
+                        <h3>París</h3>
+                        <p>12 de juliol de 2027</p>
+                        <p>Stade de France</p>
+
+                        <span class="sense-entrades">
+                            Entrades esgotades
+                        </span>
+                    </div>
+                </article>
+
+                <article class="concert disponible">
+                    <img src="../imagenes/roma.jpg" alt="Roma">
+
+                    <div class="informacio">
+                        <span class="estat">Disponible</span>
+                        <h3>Roma</h3>
+                        <p>25 de juliol de 2027</p>
+                        <p>Stadio Olimpico</p>
+
+                        <a href="https://www.coldplay.com/tour/" class="entrades">
+                            Consultar entrades
+                        </a>
+                    </div>
+                </article>
+
+                <article class="concert disponible">
+                    <img src="../imagenes/berlin.jpg" alt="Berlín">
+
+                    <div class="informacio">
+                        <span class="estat">Disponible</span>
+                        <h3>Berlín</h3>
+                        <p>10 d'agost de 2027</p>
+                        <p>Olympiastadion</p>
+
+                        <a href="https://www.coldplay.com/tour/" class="entrades">
+                            Consultar entrades
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
     </main>
+
+    <footer class="footer">
+        <div class="footer-final">
+            <p>© 2026 Coldplay | Dylan Lazaro i Pau Marcos</p>
+            <a href="#top" class="volver-arriba">Tornar a dalt ↑</a>
+        </div>
+    </footer>
 
 </body>
 </html>

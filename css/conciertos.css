@@ -1,3 +1,221 @@
-.conciertos {
+/* Pàgina de concerts */
+
+.pagina-conciertos {
+    max-width: 1150px;
+    margin: auto;
+    padding: 50px 25px;
+}
+
+/* Introducció */
+
+.intro-conciertos {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.intro-conciertos h2 {
+    color: #1e1b4b;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.intro-conciertos p {
+    color: #555;
+}
+
+.avis {
+    font-size: 13px;
+}
+
+/* Filtres */
+
+.conciertos > input {
+    position: absolute;
+    opacity: 0;
+}
+
+.filtres {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.filtres label {
+    padding: 12px 25px;
+    background-color: #f5f5ff;
+    color: #5b21b6;
+    border: 2px solid #5b21b6;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filtres label:hover {
+    background-color: #7c3aed;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Filtre seleccionat */
+
+#tots:checked ~ .filtres label[for="tots"],
+#proxims:checked ~ .filtres label[for="proxims"],
+#esgotats:checked ~ .filtres label[for="esgotats"] {
+    background-color: #5b21b6;
+    color: white;
+}
+
+#tots:focus-visible ~ .filtres label[for="tots"],
+#proxims:focus-visible ~ .filtres label[for="proxims"],
+#esgotats:focus-visible ~ .filtres label[for="esgotats"] {
+    outline: 3px solid #2563eb;
+}
+
+/* Funcionament dels filtres */
+
+#proxims:checked ~ .llista-conciertos .esgotat {
+    display: none;
+}
+
+#esgotats:checked ~ .llista-conciertos .disponible {
+    display: none;
+}
+
+/* Distribució dels concerts */
+
+.llista-conciertos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* Targetes */
+
+.concert {
+    background-color: #f5f5ff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px #00000020;
+    transition: 0.3s;
+    animation: apareixer 0.6s ease;
+}
+
+.concert:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px #00000030;
+}
+
+.concert img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.informacio {
     padding: 20px;
+}
+
+.informacio h3 {
+    color: #1e1b4b;
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+.informacio p {
+    color: #555;
+    margin: 10px 0;
+}
+
+/* Disponibilitat */
+
+.estat {
+    display: inline-block;
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+}
+
+/* Concerts esgotats */
+
+.esgotat .estat {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.esgotat img {
+    filter: grayscale(60%);
+}
+
+/* Botons d'entrades */
+
+.entrades {
+    display: block;
+    text-align: center;
+    background-color: #5b21b6;
+    color: white;
+    padding: 12px;
+    margin-top: 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.entrades:hover {
+    background-color: #2563eb;
+}
+
+.sense-entrades {
+    display: block;
+    text-align: center;
+    background-color: #fee2e2;
+    color: #b91c1c;
+    padding: 12px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+/* Animació */
+
+@keyframes apareixer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tauletes */
+
+@media (max-width: 850px) {
+
+    .llista-conciertos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* Mòbils */
+
+@media (max-width: 550px) {
+
+    .llista-conciertos {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-conciertos h2 {
+        font-size: 28px;
+    }
+
+    .filtres label {
+        padding: 10px 15px;
+    }
+
 }
