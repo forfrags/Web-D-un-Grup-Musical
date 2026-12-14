@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,7 +8,7 @@
     <link rel="stylesheet" href="../css/general.css">
     <link rel="stylesheet" href="../css/historia.css">
 </head>
-<body>
+<body id="top">
 
     <header>
         <div class="marca">
@@ -16,7 +17,7 @@
         </div>
 
         <input type="checkbox" id="menu" class="control-menu">
-        <label for="menu" class="boton-menu" aria-label="Mostrar u ocultar menú">☰</label>
+        <label for="menu" class="boton-menu">☰</label>
 
         <nav>
             <a href="index.html">Inicio</a>
@@ -27,9 +28,137 @@
         </nav>
     </header>
 
-    <main>
-        <h2>Historia</h2>
+    <main class="pagina-historia">
+
+        <!-- INTRODUCCION -->
+        <section class="historia-intro">
+            <h2>Historia de Coldplay</h2>
+            <p>Conoce el origen y la trayectoria de una de las bandas
+                más importantes de la música actual.</p>
+        </section>
+
+        <!-- ORIGEN DEL GRUPO -->
+        <section class="historia-origen">
+            <img src="../imagenes/coldplay-grupo.jpg" alt="Grupo Coldplay">
+
+            <div>
+                <h2>Los orígenes</h2>
+                <p>Coldplay nació en Londres en 1996, cuando sus
+                    integrantes se conocieron en la universidad.</p>
+
+                <p>El grupo está formado por Chris Martin,
+                    Jonny Buckland, Guy Berryman y Will Champion.</p>
+
+                <p>Gracias a sus canciones y su estilo musical,
+                    consiguieron alcanzar el éxito internacional.</p>
+            </div>
+        </section>
+
+        <!-- LINEA TEMPORAL -->
+        <section class="trayectoria">
+            <h2>Trayectoria musical</h2>
+
+            <div class="linea-temporal">
+
+                <article class="etapa">
+                    <img src="../imagenes/parachutes.jpg" alt="Parachutes">
+                    <div>
+                        <h3>2000 - Parachutes</h3>
+                        <p>Publicaron su primer álbum, que incluía
+                            canciones como Yellow y Trouble.</p>
+                    </div>
+                </article>
+
+                <article class="etapa">
+                    <img src="../imagenes/rush.jpg" alt="A Rush of Blood to the Head">
+                    <div>
+                        <h3>2002 - A Rush of Blood to the Head</h3>
+                        <p>El grupo consiguió un gran reconocimiento
+                            con canciones como Clocks y The Scientist.</p>
+                    </div>
+                </article>
+
+                <article class="etapa">
+                    <img src="../imagenes/vivalavida.jpg" alt="Viva la Vida">
+                    <div>
+                        <h3>2008 - Viva la Vida</h3>
+                        <p>Coldplay alcanzó un enorme éxito mundial
+                            y ganó varios premios Grammy.</p>
+                    </div>
+                </article>
+
+                <article class="etapa">
+                    <img src="../imagenes/myloxyloto.jpg" alt="Mylo Xyloto">
+                    <div>
+                        <h3>2011 - Mylo Xyloto</h3>
+                        <p>La banda presentó un estilo más colorido
+                            con canciones como Paradise.</p>
+                    </div>
+                </article>
+
+                <article class="etapa">
+                    <img src="../imagenes/headfullofdreams.jpg" alt="A Head Full of Dreams">
+                    <div>
+                        <h3>2015 - A Head Full of Dreams</h3>
+                        <p>Comenzaron una nueva etapa musical llena
+                            de colores, energía y grandes conciertos.</p>
+                    </div>
+                </article>
+
+                <article class="etapa">
+                    <img src="../imagenes/musicofthespheres.jpg" alt="Music of the Spheres">
+                    <div>
+                        <h3>2021 - Music of the Spheres</h3>
+                        <p>Publicaron un álbum inspirado en el universo
+                            y posteriormente iniciaron una gira mundial.</p>
+                    </div>
+                </article>
+
+                <article class="etapa">
+                    <img src="../imagenes/moonmusic.jpg" alt="Moon Music">
+                    <div>
+                        <h3>2024 - Moon Music</h3>
+                        <p>Publicaron su décimo álbum de estudio,
+                            continuando su evolución musical.</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CARRUSEL SIN JAVASCRIPT -->
+        <section class="galeria">
+            <h2>Galería de imágenes</h2>
+            <p>Descubre diferentes etapas de Coldplay.</p>
+
+            <div class="carrusel">
+
+                <input type="radio" name="carrusel" id="foto1" checked>
+                <input type="radio" name="carrusel" id="foto2">
+                <input type="radio" name="carrusel" id="foto3">
+                <input type="radio" name="carrusel" id="foto4">
+
+                <div class="carrusel-ventana">
+                    <div class="carrusel-imagenes">
+                        <img src="../imagenes/coldplay-grupo.jpg" alt="Coldplay">
+                        <img src="../imagenes/concierto1.jpg" alt="Concierto de Coldplay">
+                        <img src="../imagenes/concierto2.jpg" alt="Gira mundial">
+                        <img src="../imagenes/concierto3.jpg" alt="Coldplay en directo">
+                    </div>
+                </div>
+
+                <div class="carrusel-botones">
+                    <label for="foto1">1</label>
+                    <label for="foto2">2</label>
+                    <label for="foto3">3</label>
+                    <label for="foto4">4</label>
+                </div>
+
+            </div>
+        </section>
+
     </main>
+
     <footer class="footer">
         <div class="footer-contenido">
 
@@ -52,46 +181,12 @@
 
             <div class="footer-redes">
                 <h2>Síguenos</h2>
-                <div class="footer-iconos">
-
-                    <a href="https://www.instagram.com/coldplay/"
-                    target="_blank" rel="noopener noreferrer"
-                    aria-label="Instagram">
-                        <svg viewBox="0 0 24 24">
-                            <rect x="3" y="3" width="18" height="18" rx="5"/>
-                            <circle cx="12" cy="12" r="4"/>
-                            <circle class="icono-punto" cx="18" cy="6" r="1"/>
-                        </svg>
-                    </a>
-
-                    <a href="https://www.tiktok.com/@coldplay"
-                    target="_blank" rel="noopener noreferrer"
-                    aria-label="TikTok">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M14 3v11.2a4.2 4.2 0 1 1-3.6-4.15v3.2a1.2 1.2 0 1 0 .4.95V3h3.2c.2 2.2 1.5 3.8 3.8 4.2v3.1A8 8 0 0 1 14 8.6"/>
-                        </svg>
-                    </a>
-
-                    <a href="https://www.youtube.com/user/ColdplayVEVO"
-                    target="_blank" rel="noopener noreferrer"
-                    aria-label="YouTube">
-                        <svg viewBox="0 0 24 24">
-                            <rect x="2.5" y="5" width="19" height="14" rx="4"/>
-                            <path class="icono-relleno" d="m10 9 5 3-5 3z"/>
-                        </svg>
-                    </a>
-
-                    <a href="https://open.spotify.com/artist/4gzpq5DPGxSnKTe4SA8HAU"
-                    target="_blank" rel="noopener noreferrer"
-                    aria-label="Spotify">
-                        <svg viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="9"/>
-                            <path d="M6.5 9.2c3.9-1.2 8.4-.7 11.4 1.2M7.3 12.2c3.2-.9 6.9-.5 9.5 1M8.1 15.1c2.5-.7 5.2-.3 7.3.8"/>
-                        </svg>
-                    </a>
-
-                </div>
+                <a href="https://www.instagram.com/coldplay/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.tiktok.com/@coldplay" target="_blank" rel="noopener noreferrer">TikTok</a>
+                <a href="https://www.youtube.com/user/ColdplayVEVO" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="https://open.spotify.com/artist/4gzpq5DPGxSnKTe4SA8HAU" target="_blank" rel="noopener noreferrer">Spotify</a>
             </div>
+
         </div>
 
         <div class="footer-final">
@@ -99,5 +194,6 @@
             <p>&copy; 2026 Coldplay Fan Web. Proyecto web de carácter informativo.</p>
         </div>
     </footer>
+
 </body>
 </html>

@@ -1,35 +1,283 @@
-.historia {
-    padding: 20px;
+
+/* ESTILO GENERAL DE HISTORIA */
+
+.pagina-historia {
+    max-width: 1150px;
+    margin: auto;
+    padding: 50px 25px;
 }
 
-.historia,
-.contenedor-historia,
-.seccion-historia {
+/* INTRODUCCION */
+
+.historia-intro {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.historia-intro h2 {
+    font-size: 40px;
+    color: #1e1b4b;
+}
+
+.historia-intro p {
+    color: #666;
+}
+
+/* ORIGEN DEL GRUPO */
+
+.historia-origen {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
     gap: 30px;
+    background: #f5f5ff;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 50px;
 }
 
-.historia > *,
-.contenedor-historia > *,
-.seccion-historia > * {
-    flex: 1 1 300px;
-    min-width: 0;
+.historia-origen img {
+    width: 45%;
+    border-radius: 12px;
+    transition: transform 0.3s;
 }
 
-@media screen and (max-width: 768px) {
-    .historia,
-    .contenedor-historia,
-    .seccion-historia {
+.historia-origen img:hover {
+    transform: scale(1.03);
+}
+
+.historia-origen h2 {
+    color: #5b21b6;
+}
+
+.historia-origen p {
+    line-height: 1.6;
+}
+
+/* TRAYECTORIA MUSICAL */
+
+.trayectoria h2 {
+    text-align: center;
+    color: #1e1b4b;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.linea-temporal {
+    border-left: 4px solid #7c3aed;
+    padding-left: 30px;
+    margin-left: 20px;
+}
+
+/* ETAPAS DE LA LINEA TEMPORAL */
+
+.etapa {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 20px;
+    margin-bottom: 25px;
+    background: #f5f5ff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+    animation: aparecer 0.8s ease;
+}
+
+.etapa::before {
+    content: "";
+    position: absolute;
+    left: -42px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background: #7c3aed;
+    border-radius: 50%;
+}
+
+.etapa:hover {
+    transform: translateX(5px);
+}
+
+.etapa img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.etapa img:hover {
+    transform: scale(1.05);
+}
+
+.etapa h3 {
+    color: #5b21b6;
+}
+
+.etapa p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* ANIMACION DE APARICION */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* GALERIA */
+
+.galeria {
+    text-align: center;
+    margin-top: 60px;
+}
+
+.galeria h2 {
+    color: #1e1b4b;
+    font-size: 32px;
+}
+
+.galeria p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* CARRUSEL */
+
+.carrusel {
+    max-width: 800px;
+    margin: auto;
+}
+
+.carrusel input {
+    position: absolute;
+    opacity: 0;
+}
+
+.carrusel-ventana {
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.carrusel-imagenes {
+    display: flex;
+    transition: transform 0.6s ease;
+}
+
+.carrusel-imagenes img {
+    width: 100%;
+    flex-shrink: 0;
+    height: 400px;
+    object-fit: cover;
+}
+
+/* MOVIMIENTO DEL CARRUSEL */
+
+#foto1:checked ~ .carrusel-ventana .carrusel-imagenes {
+    transform: translateX(0);
+}
+
+#foto2:checked ~ .carrusel-ventana .carrusel-imagenes {
+    transform: translateX(-100%);
+}
+
+#foto3:checked ~ .carrusel-ventana .carrusel-imagenes {
+    transform: translateX(-200%);
+}
+
+#foto4:checked ~ .carrusel-ventana .carrusel-imagenes {
+    transform: translateX(-300%);
+}
+
+/* BOTONES DEL CARRUSEL */
+
+.carrusel-botones {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.carrusel-botones label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 35px;
+    height: 35px;
+    background: #ddd;
+    color: #1e1b4b;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.carrusel-botones label:hover {
+    background: #7c3aed;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* BOTON SELECCIONADO */
+
+#foto1:checked ~ .carrusel-botones label[for="foto1"],
+#foto2:checked ~ .carrusel-botones label[for="foto2"],
+#foto3:checked ~ .carrusel-botones label[for="foto3"],
+#foto4:checked ~ .carrusel-botones label[for="foto4"] {
+    background: #5b21b6;
+    color: white;
+}
+
+#foto1:focus-visible ~ .carrusel-botones label[for="foto1"],
+#foto2:focus-visible ~ .carrusel-botones label[for="foto2"],
+#foto3:focus-visible ~ .carrusel-botones label[for="foto3"],
+#foto4:focus-visible ~ .carrusel-botones label[for="foto4"] {
+    outline: 3px solid #2563eb;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .historia-origen {
         flex-direction: column;
     }
 
-    .historia img,
-    .contenedor-historia img,
-    .seccion-historia img {
+    .historia-origen img {
         width: 100%;
-        height: auto;
+    }
+
+    .etapa {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .carrusel-imagenes img {
+        height: 280px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .pagina-historia {
+        padding: 25px 15px;
+    }
+
+    .historia-intro h2 {
+        font-size: 30px;
+    }
+
+    .carrusel-imagenes img {
+        height: 200px;
     }
 }

@@ -1,34 +1,3 @@
 .conciertos {
     padding: 20px;
 }
-
-.conciertos,
-.lista-conciertos,
-.eventos {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 25px;
-}
-
-.conciertos > *,
-.lista-conciertos > *,
-.eventos > * {
-    flex: 1 1 280px;
-    min-width: 0;
-}
-
-@media screen and (max-width: 768px) {
-    .conciertos,
-    .lista-conciertos,
-    .eventos {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .conciertos > *,
-    .lista-conciertos > *,
-    .eventos > * {
-        width: 100%;
-    }
-}
