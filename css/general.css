@@ -201,15 +201,9 @@ p {
     nav a {
         text-align: center;
     }
-        
-    .footer {
-        background: linear-gradient(
-            115deg,
-            #172554,
-            #312e81 60%,
-            #4c1d95
-        );
 
+    .footer {
+        background: linear-gradient(115deg, #172554, #312e81 60%, #4c1d95);
         color: var(--blanco);
         padding: 42px 30px 18px;
         margin-top: 40px;
@@ -218,22 +212,24 @@ p {
     .footer-contenido {
         max-width: 1150px;
         margin: 0 auto;
-
         display: grid;
         grid-template-columns: 2fr 1fr 1fr;
-
         gap: 48px;
         padding-bottom: 30px;
+    }
+
+    .footer-marca p {
+        color: #dbeafe;
+        max-width: 290px;
+        margin-top: 14px;
     }
 
     .footer-logo {
         display: inline-flex;
         align-items: center;
         gap: 12px;
-
         color: var(--blanco);
         text-decoration: none;
-
         font-size: 22px;
         font-weight: 700;
         letter-spacing: 3px;
@@ -245,30 +241,77 @@ p {
         object-fit: contain;
     }
 
-    .footer-marca p {
-        color: #dbeafe;
-        max-width: 290px;
-        margin-top: 14px;
-    }
-
     .footer h2 {
         color: var(--blanco);
         font-size: 16px;
         margin: 4px 0 16px;
     }
 
-    .footer-enlaces,
-    .footer-redes {
+    .footer-enlaces {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         gap: 9px;
     }
 
+    .footer-redes {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .footer-iconos {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .footer-iconos a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border: 1px solid rgba(255,255,255,0.45);
+        border-radius: 50%;
+        transition: background-color 0.25s ease,
+                    border-color 0.25s ease,
+                    transform 0.25s ease;
+    }
+
+    .footer-iconos svg {
+        width: 21px;
+        height: 21px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .footer-iconos .icono-punto,
+    .footer-iconos .icono-relleno {
+        fill: currentColor;
+        stroke: none;
+    }
+
+    .footer-iconos a:hover {
+        color: #ffffff;
+        background-color: var(--morado);
+        border-color: #c4b5fd;
+        transform: translateY(-4px) scale(1.08);
+    }
+
+    .footer-enlaces h2,
+    .footer-redes h2 {
+        margin-bottom: 7px;
+    }
+
     .footer a:not(.footer-logo) {
         color: #e0e7ff;
         text-decoration: none;
-        transition: 0.2s ease;
+        transition: color 0.2s ease, transform 0.2s ease;
     }
 
     .footer a:not(.footer-logo):hover {
@@ -276,26 +319,31 @@ p {
         transform: translateX(3px);
     }
 
+
     .footer-final {
         max-width: 1150px;
         margin: 0 auto;
         padding-top: 16px;
-
-        border-top: 1px solid rgba(255,255,255,0.2);
-
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
         display: flex;
-        justify-content: space-between;
+        justify-content: flex-end;
         align-items: center;
-        gap: 16px;
+        text-align: right;
     }
 
     .footer-final p {
         color: #c7d2fe;
         font-size: 13px;
         margin: 0;
+        text-align: right;
+        margin-left: auto;
     }
 
+
     @media (max-width: 700px) {
+        .footer {
+            padding: 34px 22px 18px;
+        }
 
         .footer-contenido {
             grid-template-columns: 1fr 1fr;
@@ -310,10 +358,14 @@ p {
             align-items: flex-start;
             flex-direction: column;
         }
+
+        .footer-final p {
+            margin-left: 0;
+            text-align: left;
+        }
     }
 
     @media (max-width: 420px) {
-
         .footer-contenido {
             grid-template-columns: 1fr;
         }
@@ -322,5 +374,6 @@ p {
             grid-column: auto;
         }
     }
+
 
 }
