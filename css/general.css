@@ -375,5 +375,344 @@ p {
         }
     }
 
+    .inicio {
+        padding: 0;
+        overflow: hidden;
+    }
 
+    .hero {
+        min-height: 610px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 70px 8%;
+        isolation: isolate;
+        overflow: hidden;
+        color: white;
+        background: #10152d;
+    }
+
+    .hero-fondo {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background-image:
+            linear-gradient(90deg, rgba(8,13,35,.92),
+            rgba(8,13,35,.45)),
+            url("https://static.dw.com/image/66028924_605.jpg");
+        background-size: cover;
+        background-position: center;
+        animation: hero-zoom 18s ease-in-out infinite alternate;
+    }
+
+    .hero-contenido {
+        max-width: 680px;
+        animation: hero-aparece 1s ease both;
+    }
+
+    .hero-etiqueta,
+    .sobrelinea {
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+    }
+
+    .hero-etiqueta {
+        color: #c4b5fd;
+    }
+
+    .hero h2 {
+        color: white;
+        font-size: clamp(42px, 6vw, 76px);
+        line-height: 1.06;
+    }
+
+    .hero h2 span {
+        color: #c4b5fd;
+    }
+
+    .hero-descripcion {
+        color: #e5e7eb;
+        font-size: 18px;
+        max-width: 540px;
+    }
+
+    .boton-hero {
+        background: white;
+        color: #312e81;
+        font-weight: bold;
+    }
+
+    .control-animacion {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+    }
+
+    .control-animacion-label {
+        position: absolute;
+        right: 28px;
+        bottom: 25px;
+        padding: 10px 15px;
+        border: 1px solid white;
+        border-radius: 30px;
+        color: white;
+        background: #312e81;
+        cursor: pointer;
+    }
+
+    .texto-animacion-pausada {
+        display: none;
+    }
+
+    .control-animacion:not(:checked) ~ .hero-fondo {
+        animation-play-state: paused;
+    }
+
+    .control-animacion:checked ~ .hero-fondo {
+        animation-play-state: running;
+    }
+
+    .control-animacion:not(:checked) ~ .control-animacion-label
+    .texto-animacion-activa {
+        display: none;
+    }
+
+    .control-animacion:not(:checked) ~ .control-animacion-label
+    .texto-animacion-pausada {
+        display: inline;
+    }
+
+    .album-seccion {
+        max-width: 1120px;
+        margin: 85px auto;
+        padding: 0 30px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 65px;
+        align-items: center;
+    }
+
+    .album-arte {
+        min-height: 360px;
+        position: relative;
+        border-radius: 22px;
+        background: radial-gradient(circle, #fbcfe8, #7c3aed, #0f172a);
+        overflow: hidden;
+    }
+
+    .luna {
+        position: absolute;
+        border-radius: 50%;
+    }
+
+    .luna-grande {
+        width: 220px;
+        height: 220px;
+        top: 35px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: radial-gradient(circle, white, #c4b5fd, #7c3aed);
+    }
+
+    .luna-pequena {
+        width: 65px;
+        height: 65px;
+        top: 65px;
+        right: 32px;
+        background: #fef3c7;
+    }
+
+    .album-arte-titulo {
+        position: absolute;
+        left: 28px;
+        bottom: 58px;
+        color: white;
+        font-size: 46px;
+        font-weight: bold;
+    }
+
+    .album-arte-artista {
+        position: absolute;
+        left: 30px;
+        bottom: 27px;
+        color: white;
+        letter-spacing: 5px;
+    }
+
+    .album-texto h2,
+    .encabezado-seccion h2,
+    .universo-texto h2 {
+        color: #1e1b4b;
+        font-size: clamp(30px, 4vw, 44px);
+    }
+
+    .novedades {
+        padding: 75px 30px;
+        background: #f5f5ff;
+    }
+
+    .encabezado-seccion,
+    .novedades-grid {
+        max-width: 1120px;
+        margin: 0 auto;
+    }
+
+    .novedades-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+    }
+
+    .novedad {
+        padding: 28px;
+        border-radius: 16px;
+        background: white;
+        box-shadow: 0 10px 30px rgba(49,46,129,.08);
+    }
+
+    .novedad-numero {
+        color: #c4b5fd;
+        font-size: 38px;
+        font-weight: bold;
+    }
+
+    .novedad-categoria {
+        color: #7c3aed;
+        font-size: 11px;
+        font-weight: bold;
+    }
+
+    .novedad h3 {
+        color: #1e1b4b;
+    }
+
+    .novedad a {
+        color: #5b21b6;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .universo-seccion {
+        max-width: 1120px;
+        margin: 65px auto;
+        padding: 0 30px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .universo-svg {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .orbita {
+        fill: none;
+        stroke: #c4b5fd;
+        stroke-width: 1.5;
+        stroke-dasharray: 5 7;
+    }
+
+    .orbita-dos {
+        stroke: #93c5fd;
+    }
+
+    .estrella-svg {
+        transform-origin: 160px 110px;
+        animation: pulso-estrella 2.5s infinite;
+    }
+
+    .planeta-orbita {
+        transform-origin: 160px 110px;
+        animation: orbitar 9s linear infinite;
+    }
+
+    .planeta-dos {
+        animation-duration: 13s;
+        animation-direction: reverse;
+    }
+
+    .planeta-tres {
+        animation-duration: 7s;
+    }
+
+    .tarjeta-scroll {
+        animation: entrada-scroll linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 75%;
+    }
+
+    @keyframes entrada-scroll {
+        from {
+            opacity: 0;
+            transform: translateY(45px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes hero-zoom {
+        from { transform: scale(1.04); }
+        to { transform: scale(1.14); }
+    }
+
+    @keyframes hero-aparece {
+        from {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes pulso-estrella {
+        50% { transform: scale(1.18); }
+    }
+
+    @keyframes orbitar {
+        to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 760px) {
+
+        .hero {
+            min-height: 570px;
+            padding: 60px 25px;
+        }
+
+        .album-seccion,
+        .universo-seccion {
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        .novedades-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hero-fondo,
+        .hero-contenido,
+        .estrella-svg,
+        .planeta-orbita,
+        .tarjeta-scroll {
+            animation: none !important;
+        }
+
+        .tarjeta-scroll {
+            opacity: 1;
+            transform: none;
+        }
+    }
 }
